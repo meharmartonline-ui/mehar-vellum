@@ -18,7 +18,7 @@ st.warning("Private testing starter. Do not publish a shared API key. For public
 
 with st.sidebar:
     st.header("⚙️ AI Settings")
-    api_key = st.text_input("Gemini API key", type="password", help="Create at https://aistudio.google.com/app/apikey")
+    api_key = st.secrets.get"Gemini API key", type="password", help="Create at https://aistudio.google.com/app/apikey")
     model = st.selectbox("Gemini model", ["gemini-2.5-flash", "gemini-2.0-flash"])
 
 def generate(prompt, image=None):
